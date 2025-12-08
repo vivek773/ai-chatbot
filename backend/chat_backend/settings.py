@@ -144,9 +144,14 @@ CORS_ALLOW_ALL_ORIGINS = False
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
-    "https://ai-chatbot-mu-gules-48.vercel.app/",
-    "https://ai-chatbot-pgt0.onrender.com",
+    "https://ai-chatbot-mu-gules-48.vercel.app",
+    "https://ai-chatbot-pgt0.onrender.com"
 ]
+
+CORS_ALLOW_CREDENTIALS = True
+CORS_ALLOW_HEADERS = ["*"]
+CORS_ALLOW_METHODS = ["GET", "POST", "OPTIONS"]
+
 
 
 
@@ -160,6 +165,13 @@ REST_FRAMEWORK = {
 }
 
 
-ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "*").split(",")
+# ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "*").split(",")
+
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+    "ai-chatbot-pgt0.onrender.com",  # backend
+    "ai-chatbot-mu-gules-48.vercel.app"  # frontend
+]
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
