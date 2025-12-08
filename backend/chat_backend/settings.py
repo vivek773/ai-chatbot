@@ -134,11 +134,6 @@ STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / "staticfiles"
 WHITENOISE_USE_FINDERS = True
 
-# at the bottom of settings.py
-# CORS_ALLOWED_ORIGINS = [
-#     "http://localhost:3000",   # React dev server
-# ]
-# CORS_ALLOWED_ORIGINS = os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:3000").split(",")
 
 
 CORS_ALLOWED_ORIGINS = [
@@ -176,7 +171,12 @@ REST_FRAMEWORK = {
 
 # ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "*").split(",")
 
-ALLOWED_HOSTS = ["*"]   # for testing
+ALLOWED_HOSTS = [
+    "ai-chatbot-pgt0.onrender.com",
+    "ai-chatbot-mu-gules-48.vercel.app",
+    "localhost",
+    "127.0.0.1",
+]
 
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
