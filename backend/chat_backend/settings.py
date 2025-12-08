@@ -139,19 +139,27 @@ WHITENOISE_USE_FINDERS = True
 #     "http://localhost:3000",   # React dev server
 # ]
 # CORS_ALLOWED_ORIGINS = os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:3000").split(",")
-CORS_ALLOW_ALL_ORIGINS = True
+
 
 CORS_ALLOWED_ORIGINS = [
     "https://ai-chatbot-mu-gules-48.vercel.app",
-    "https://ai-chatbot-pgt0.onrender.com",
     "http://localhost:3000",
-    "http://127.0.0.1:3000",
 ]
 
 
+CORS_ALLOW_HEADERS = [
+    "content-type",
+]
+
+CORS_ALLOW_ALL_ORIGINS = False   # keep secure
 CORS_ALLOW_CREDENTIALS = True
-CORS_ALLOW_HEADERS = ["*"]
-CORS_ALLOW_METHODS = ["GET", "POST", "OPTIONS"]
+CORS_ALLOW_METHODS = [
+    "GET",
+    "POST",
+    "OPTIONS"
+]
+CORS_ALLOW_ALL_HEADERS = True
+
 
 
 
