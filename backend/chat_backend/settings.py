@@ -29,7 +29,7 @@ SECRET_KEY = 'django-insecure-jsh8#n*i_37kon-4vindwd4)z0m4o_4@v!df$ao2gi$d*+vgxw
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DJANGO_DEBUG", "False") == "True"
-ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost").split(",")
+# ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost").split(",")
 
 
 
@@ -139,14 +139,15 @@ WHITENOISE_USE_FINDERS = True
 #     "http://localhost:3000",   # React dev server
 # ]
 # CORS_ALLOWED_ORIGINS = os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:3000").split(",")
-CORS_ALLOW_ALL_ORIGINS = False
+CORS_ALLOW_ALL_ORIGINS = True
 
 CORS_ALLOWED_ORIGINS = [
+    "https://ai-chatbot-mu-gules-48.vercel.app",
+    "https://ai-chatbot-pgt0.onrender.com",
     "http://localhost:3000",
     "http://127.0.0.1:3000",
-    "https://ai-chatbot-mu-gules-48.vercel.app",
-    "https://ai-chatbot-pgt0.onrender.com"
 ]
+
 
 CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOW_HEADERS = ["*"]
@@ -167,11 +168,7 @@ REST_FRAMEWORK = {
 
 # ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "*").split(",")
 
-ALLOWED_HOSTS = [
-    "localhost",
-    "127.0.0.1",
-    "ai-chatbot-pgt0.onrender.com",  # backend
-    "ai-chatbot-mu-gules-48.vercel.app"  # frontend
-]
+ALLOWED_HOSTS = ["*"]   # for testing
+
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
