@@ -15,7 +15,10 @@ export async function sendToAI(message) {
       throw new Error("Network error: " + response.status);
     }
 
-    return await response.json();
+    const data = await response.json();
+
+    // return clean string instead of full object
+    return data.reply;
   } catch (error) {
     console.error("API Error:", error);
     throw error;
