@@ -1,7 +1,7 @@
 export async function sendToAI(message) {
   try {
     const response = await fetch(
-      `${process.env.REACT_APP_API_URL}/api/chat`,
+      `${process.env.REACT_APP_API_URL}/api/chat/`,
       {
         method: "POST",
         headers: {
